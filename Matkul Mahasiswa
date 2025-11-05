@@ -1,0 +1,42 @@
+print('\n==== Penilaian Mata Kuliah Mahasiswa ====')
+
+            class Mahasiswa:
+                def __init__(self, nama, nim):
+                    self.nama = nama
+                    self.nim = nim
+                    self.nilai_matkul = {}
+
+                def tambah_nilai(self, matkul, nilai): 
+                    self.nilai_matkul[matkul] = nilai  
+
+                def average(self):
+                    if not self.nilai_matkul:
+                        return 0
+                    return sum(self.nilai_matkul.values()) / len(self.nilai_matkul)
+
+                def information(self): # Masukan Nilai Rata - Rata
+                    print(f'\nMahasiswa: {self.nama} ({self.nim})')
+                    for matkul, nilai in self.nilai_matkul.items():
+                        print(f' - {matkul}: {nilai}')
+                    print(f' Rata-Rata: {self.average():.2f}')
+
+            daftar = []
+
+            jumlah_mahasiswa = 2 # Input Data Mahasiswa
+            for i in range(jumlah_mahasiswa):
+                print(f'\nInput data mahasiswa ke-{i+1}')
+                nama = input('Nama: ')
+                nim = input('NIM: ')
+                mhs = Mahasiswa(nama, nim)
+
+                jumlah_matkul = int(input('Jumlah mata kuliah: ')) # Input nilai Matkul
+                for j in range(jumlah_matkul):
+                    print(f' Mata kuliah ke-{j+1}')
+                    matkul = input('  Nama mata kuliah: ')
+                    nilai = float(input('  Nilai: '))
+                    mhs.tambah_nilai(matkul, nilai)
+
+                daftar.append(mhs)
+
+            for m in daftar:
+                m.information()
